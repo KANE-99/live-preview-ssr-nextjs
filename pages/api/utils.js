@@ -1,4 +1,4 @@
-import Contentstack from 'contentstack'
+import Contentstack from 'contentstack';
 
 export const Stack = Contentstack.Stack(
 { 
@@ -6,12 +6,14 @@ export const Stack = Contentstack.Stack(
   delivery_token: process.env.delivery_token,
   environment: process.env.environment,
   live_preview: {
-    management_token: process.env.management_token,
     enable: true,
-    host: 'api.contentstack.io'
-  }
+    management_token: process.env.management_token,
+    host: process.env.management_host,
+
+    // preview_token: process.env.preview_token,
+    // host: process.env.preview_host,
+  },
 }
 )
 
-Stack.setHost("api.contentstack.io")
-
+Stack.setHost(process.env.management_host)
